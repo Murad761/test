@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRT205 Study Guide — Ansible Automation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1a1040 100%);
+    border-bottom: 3px solid #38bdf8;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2.8rem; font-weight: 800; color: #38bdf8; letter-spacing: -1px; }
+  .hero p  { font-size: 1.1rem; color: #94a3b8; margin-top: 0.5rem; }
+  .badge {
+    display: inline-block;
+    background: #ef4444;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    letter-spacing: 1px;
+  }
+
+  /* ── NAV ── */
+  .toc {
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+    padding: 1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s;
+  }
+  .toc a:hover { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+  .toc a.hot  { background: #ef4444; color: white; border-color: #ef4444; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  /* ── SECTION ── */
+  .lab-section {
+    background: #1e293b;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+  }
+  .lab-header {
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid #334155;
+  }
+  .lab-number {
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .lab-number.red    { background: #ef4444; color: white; }
+  .lab-number.green  { background: #22c55e; color: #0f172a; }
+  .lab-number.orange { background: #f97316; color: #0f172a; }
+  .lab-number.purple { background: #a855f7; color: white; }
+  .lab-number.teal   { background: #14b8a6; color: #0f172a; }
+
+  .lab-title { font-size: 1.25rem; font-weight: 700; color: #f1f5f9; }
+  .lab-subtitle { font-size: 0.85rem; color: #64748b; }
+
+  .lab-body { padding: 1.5rem; }
+
+  /* ── CONTENT BLOCKS ── */
+  h2 { font-size: 1.1rem; color: #38bdf8; font-weight: 700; margin: 1.5rem 0 0.6rem; border-left: 3px solid #38bdf8; padding-left: 0.7rem; }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 0.95rem; color: #94a3b8; font-weight: 600; margin: 1rem 0 0.4rem; }
+  p  { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 0.6rem; }
+
+  pre {
+    background: #0f172a;
+    border: 1px solid #1e3a5f;
+    border-left: 3px solid #38bdf8;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 0.6rem 0 1rem;
+    color: #e2e8f0;
+  }
+  pre.yaml  { border-left-color: #22c55e; }
+  pre.bash  { border-left-color: #f59e0b; }
+  pre.warn  { border-left-color: #ef4444; background: #1a0a0a; }
+
+  .comment  { color: #64748b; }
+  .key      { color: #38bdf8; }
+  .val      { color: #a3e635; }
+  .str      { color: #fb923c; }
+  .cmd      { color: #f59e0b; }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 0.8rem 0;
+  }
+  .card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .card-title { font-weight: 700; color: #38bdf8; font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .card p     { font-size: 0.85rem; color: #94a3b8; margin: 0; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin: 0.8rem 0;
+    font-size: 0.9rem;
+    border-left: 4px solid;
+  }
+  .alert-red    { background: #1f0a0a; border-color: #ef4444; color: #fca5a5; }
+  .alert-green  { background: #0a1f0f; border-color: #22c55e; color: #86efac; }
+  .alert-yellow { background: #1f1500; border-color: #f59e0b; color: #fcd34d; }
+  .alert-blue   { background: #0a1020; border-color: #38bdf8; color: #7dd3fc; }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1rem; font-size: 0.88rem; }
+  th { background: #0f172a; color: #38bdf8; text-align: left; padding: 0.6rem 0.8rem; border-bottom: 2px solid #334155; }
+  td { padding: 0.5rem 0.8rem; border-bottom: 1px solid #1e293b; color: #cbd5e1; }
+  tr:hover td { background: #0f172a; }
+
+  /* ── EXAM TIPS ── */
+  .exam-box {
+    background: linear-gradient(135deg, #1a0a2e, #0f172a);
+    border: 2px solid #a855f7;
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.2rem 0;
+  }
+  .exam-box-title { color: #d946ef; font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; }
+  .exam-box ul    { color: #e9d5ff; font-size: 0.9rem; padding-left: 1.2rem; }
+  .exam-box li    { margin-bottom: 0.3rem; }
+
+  /* ── EMPHASIS BANNER ── */
+  .emphasis-banner {
+    background: linear-gradient(135deg, #1e3a1e, #0f172a);
+    border: 2px solid #22c55e;
+    border-radius: 10px;
+    padding: 0.8rem 1.2rem;
+    color: #86efac;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: #475569;
+    font-size: 0.8rem;
+    border-top: 1px solid #1e293b;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>SRT205 Study Guide <span style="font-size:1.5rem">🛡️</span></h1>
+  <p>Ansible Automation — Labs 1–10 &nbsp;|&nbsp; Final Exam Prep &nbsp;|&nbsp; Seneca Polytechnic</p>
+</div>
+
+<!-- NAV -->
+<nav class="toc">
+  <a href="#lab1">Lab 1: Git &amp; VM</a>
+  <a href="#lab2">Lab 2: Ansible Install</a>
+  <a href="#lab3">Lab 3: Inventory</a>
+  <a href="#lab4">Lab 4: Playbooks</a>
+  <a href="#lab5">Lab 5: Variables</a>
+  <a href="#lab6">Lab 6: Conditionals</a>
+  <a href="#lab7" class="hot">Lab 7: Windows ★</a>
+  <a href="#lab8" class="hot">Lab 8: Roles + MySQL ★</a>
+  <a href="#lab9" class="hot">Lab 9: Jinja2 ★</a>
+  <a href="#lab10" class="hot">Lab 10: Vault ★</a>
+  <a href="#cheatsheet">Cheat Sheet</a>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 1 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab1">
+  <div class="lab-header">
+    <div class="lab-number">1</div>
+    <div>
+      <div class="lab-title">Git &amp; GitHub Setup</div>
+      <div class="lab-subtitle">Week 1 — VM creation, Git config, GitHub repo</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <h2>What You Did</h2>
+    <p>Created a Ubuntu 22.04 VM in VMware, installed Git, configured your GitHub account, and pushed your first lab report to a private repo called <strong>srt205-labs</strong>.</p>
+
+    <h2>Key Commands</h2>
+    <pre class="bash"><span class="comment"># Configure git identity</span>
+git config --global user.name "Your Name"
+git config --global user.email "you@myseneca.ca"
+git config --list
+
+<span class="comment"># Generate SSH key for GitHub</span>
+ssh-keygen -t rsa -b 4096 -C "you@myseneca.ca"
+cat ~/.ssh/id_rsa.pub          <span class="comment"># copy this to GitHub Settings → SSH Keys</span>
+ssh -T git@github.com          <span class="comment"># test connection</span>
+
+<span class="comment"># Basic git workflow</span>
+git clone git@github.com:username/srt205-labs.git
+git add .
+git commit -m "message here"
+git push</pre>
+
+    <h2>Key Concepts</h2>
+    <div class="card-grid">
+      <div class="card"><div class="card-title">SSH Key Auth</div><p>Safer than password login. Public key goes to GitHub. Private key stays on your machine at ~/.ssh/id_rsa.</p></div>
+      <div class="card"><div class="card-title">git add / commit / push</div><p>3-step workflow: stage changes → commit locally → push to GitHub.</p></div>
+      <div class="card"><div class="card-title">Private Repo + Collaborator</div><p>Add instructor yuhui-feng_seneca as collaborator so they can grade your work.</p></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 2 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab2">
+  <div class="lab-header">
+    <div class="lab-number">2</div>
+    <div>
+      <div class="lab-title">Ansible Installation</div>
+      <div class="lab-subtitle">Week 2 — Install Ansible, first playbook, ManagedNode01</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <h2>What You Did</h2>
+    <p>Installed Ansible on the ControlNode, ran your first ad-hoc command and playbook against localhost, then created ManagedNode01 and set up SSH key authentication between nodes.</p>
+
+    <h2>Install Ansible</h2>
+    <pre class="bash">sudo add-apt-repository --yes --update ppa:ansible/ansible
+sudo apt install -y ansible
+ansible --version</pre>
+
+    <h2>First Inventory File (hosts)</h2>
+    <pre class="yaml">[local]
+localhost ansible_connection=local
+
+[remote]
+managed_node01 ansible_host=192.168.136.11</pre>
+
+    <h2>First Playbook</h2>
+    <pre class="yaml"><span class="comment">---</span>
+<span class="key">- name:</span> <span class="str">Test Ansible Playbook</span>
+  <span class="key">hosts:</span> local
+  <span class="key">become:</span> yes
+  <span class="key">tasks:</span>
+  <span class="key">- name:</span> <span class="str">Install curl</span>
+    <span class="key">apt:</span>
+      <span class="key">name:</span> curl
+      <span class="key">state:</span> present</pre>
+
+    <pre class="bash">ansible-playbook -i hosts setup.yml -u mousmand --become --ask-become-pass</pre>
+
+    <h2>SSH Key Setup Between Nodes</h2>
+    <pre class="bash">ssh-keygen -t rsa                              <span class="comment"># on ControlNode</span>
+ssh-copy-id mousmand@192.168.136.11            <span class="comment"># copy key to ManagedNode01</span>
+ansible -i hosts remote -m ping               <span class="comment"># test connectivity</span></pre>
+
+    <div class="exam-box">
+      <div class="exam-box-title">⚡ Exam Likely Topics</div>
+      <ul>
+        <li>How to install Ansible on Ubuntu</li>
+        <li>What does ansible_connection=local mean?</li>
+        <li>What does the ping module actually test? (SSH + Python, not ICMP)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 3 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab3">
+  <div class="lab-header">
+    <div class="lab-number">3</div>
+    <div>
+      <div class="lab-title">Ansible Inventory Management</div>
+      <div class="lab-subtitle">Week 3 — Static inventory, dynamic inventory, groups</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <h2>Static Inventory</h2>
+    <p>A plain text file (usually hosts.ini) that lists your managed nodes with their connection details.</p>
+    <pre class="yaml">[web_servers]
+managed_node01 ansible_host=192.168.136.11 ansible_user=mousmand ansible_ssh_private_key_file=~/.ssh/id_control_node
+
+[db_servers]
+managed_node02 ansible_host=192.168.136.12 ansible_user=mousmand ansible_ssh_private_key_file=~/.ssh/id_control_node</pre>
+
+    <h2>Important Inventory Parameters</h2>
+    <table>
+      <tr><th>Parameter</th><th>What It Does</th></tr>
+      <tr><td>ansible_host</td><td>IP address or hostname of the node</td></tr>
+      <tr><td>ansible_user</td><td>SSH username to connect as</td></tr>
+      <tr><td>ansible_ssh_private_key_file</td><td>Path to SSH private key</td></tr>
+      <tr><td>ansible_port</td><td>SSH port (default 22)</td></tr>
+      <tr><td>ansible_become</td><td>Use sudo (yes/no)</td></tr>
+      <tr><td>ansible_connection</td><td>Connection type: ssh, local, winrm</td></tr>
+      <tr><td>ansible_python_interpreter</td><td>Path to Python on managed node</td></tr>
+    </table>
+
+    <h2>Dynamic Inventory (Python Script)</h2>
+    <p>Instead of a static file, a script generates the inventory as JSON. Useful when nodes are created/destroyed dynamically.</p>
+    <pre class="bash">chmod +x dynamic_inventory.py
+ansible -i ./dynamic_inventory.py web_servers -m ping</pre>
+
+    <h2>Ad-Hoc Commands</h2>
+    <pre class="bash">ansible -i static_inventory web_servers -m ping
+ansible -i static_inventory all -a "uptime"
+ansible -i static_inventory db_servers -a "free -h"</pre>
+
+    <div class="exam-box">
+      <div class="exam-box-title">⚡ Exam Likely Topics</div>
+      <ul>
+        <li>Write a static inventory with 2 groups</li>
+        <li>What does -i flag do?</li>
+        <li>Difference between [all] and a named group</li>
+        <li>What does ansible_become: yes do?</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 4 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab4">
+  <div class="lab-header">
+    <div class="lab-number">4</div>
+    <div>
+      <div class="lab-title">Writing and Executing Playbooks</div>
+      <div class="lab-subtitle">Week 4 — Playbook structure, apt, file, copy, service modules</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <h2>Playbook Structure</h2>
+    <p>Every playbook is a YAML file. It contains one or more <strong>plays</strong>. Each play has a list of <strong>tasks</strong>. Each task calls a <strong>module</strong>.</p>
+    <pre class="yaml"><span class="comment">---                          # always start with ---</span>
+<span class="key">- name:</span> <span class="str">My Play Name</span>          <span class="comment"># describes what this play does</span>
+  <span class="key">hosts:</span> web_servers            <span class="comment"># which hosts to target</span>
+  <span class="key">become:</span> yes                   <span class="comment"># run as root (sudo)</span>
+
+  <span class="key">tasks:</span>
+    <span class="key">- name:</span> <span class="str">Install nginx</span>
+      <span class="key">apt:</span>
+        <span class="key">name:</span> nginx
+        <span class="key">state:</span> present
+
+    <span class="key">- name:</span> <span class="str">Create directory</span>
+      <span class="key">file:</span>
+        <span class="key">path:</span> /var/www/myapp
+        <span class="key">state:</span> directory
+        <span class="key">mode:</span> <span class="str">"0755"</span>
+
+    <span class="key">- name:</span> <span class="str">Copy index.html</span>
+      <span class="key">copy:</span>
+        <span class="key">src:</span> index.html
+        <span class="key">dest:</span> /var/www/myapp/index.html
+
+    <span class="key">- name:</span> <span class="str">Start nginx</span>
+      <span class="key">service:</span>
+        <span class="key">name:</span> nginx
+        <span class="key">state:</span> started
+        <span class="key">enabled:</span> yes</pre>
+
+    <pre class="bash">ansible-playbook -i inventory/hosts playbook.yml</pre>
+
+    <h2>Common Modules</h2>
+    <table>
+      <tr><th>Module</th><th>What It Does</th><th>Key Params</th></tr>
+      <tr><td>apt</td><td>Manage packages (Ubuntu/Debian)</td><td>name, state (present/absent/latest)</td></tr>
+      <tr><td>yum / dnf</td><td>Manage packages (RedHat/CentOS)</td><td>name, state</td></tr>
+      <tr><td>package</td><td>Auto-detect package manager</td><td>name, state</td></tr>
+      <tr><td>service</td><td>Start/stop/enable services</td><td>name, state, enabled</td></tr>
+      <tr><td>file</td><td>Create files/directories, set permissions</td><td>path, state, mode, owner</td></tr>
+      <tr><td>copy</td><td>Copy file from control node to remote</td><td>src, dest, content, mode</td></tr>
+      <tr><td>command</td><td>Run a raw command</td><td>cmd (positional)</td></tr>
+      <tr><td>shell</td><td>Run command through /bin/sh (supports pipes)</td><td>cmd</td></tr>
+      <tr><td>debug</td><td>Print a message or variable</td><td>msg, var</td></tr>
+      <tr><td>replace</td><td>Find and replace text in a file</td><td>path, regexp, replace</td></tr>
+    </table>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 5 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab5">
+  <div class="lab-header">
+    <div class="lab-number">5</div>
+    <div>
+      <div class="lab-title">Variables and Facts</div>
+      <div class="lab-subtitle">Week 5 — vars, group_vars, host_vars, register, setup module</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <h2>Defining Variables</h2>
+    <pre class="yaml"><span class="key">vars:</span>
+  <span class="key">web_root:</span> /var/www/myapp
+  <span class="key">welcome_message:</span> <span class="str">"Hello World"</span>
+
+<span class="key">tasks:</span>
+  <span class="key">- name:</span> <span class="str">Use a variable</span>
+    <span class="key">debug:</span>
+      <span class="key">msg:</span> <span class="str">"Path is {{ web_root }}"</span></pre>
+
+    <h2>group_vars and host_vars</h2>
+    <p>Instead of putting variables inside the playbook, store them in files Ansible auto-loads:</p>
+    <pre class="bash">inventory/
+  group_vars/
+    all.yml          <span class="comment"># applies to ALL hosts</span>
+    web_servers.yml  <span class="comment"># applies only to [web_servers] group</span>
+  host_vars/
+    managed_node01.yml  <span class="comment"># applies only to managed_node01</span></pre>
+
+    <pre class="yaml"><span class="comment"># group_vars/all.yml</span>
+<span class="key">app_name:</span> MyApp
+
+<span class="comment"># host_vars/managed_node01.yml</span>
+<span class="key">server_role:</span> web_server</pre>
+
+    <h2>register — Capture Command Output</h2>
+    <pre class="yaml"><span class="key">- name:</span> <span class="str">Run df -h</span>
+  <span class="key">command:</span> df -h
+  <span class="key">register:</span> disk_output
+
+<span class="key">- name:</span> <span class="str">Show output</span>
+  <span class="key">debug:</span>
+    <span class="key">msg:</span> <span class="str">"{{ disk_output.stdout }}"</span></pre>
+
+    <h2>Ansible Facts (setup module)</h2>
+    <p>Facts are automatically gathered about each managed node at the start of every play.</p>
+    <pre class="bash">ansible -i hosts all -m setup                              <span class="comment"># all facts</span>
+ansible -i hosts all -m setup -a 'filter=ansible_distribution*'  <span class="comment"># filtered</span></pre>
+
+    <pre class="yaml"><span class="key">- name:</span> <span class="str">Show OS</span>
+  <span class="key">debug:</span>
+    <span class="key">msg:</span> <span class="str">"{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"</span></pre>
+
+    <h2>Variable Precedence (low → high)</h2>
+    <table>
+      <tr><th>Level</th><th>Where Defined</th></tr>
+      <tr><td>1 (lowest)</td><td>Role defaults</td></tr>
+      <tr><td>2</td><td>group_vars/all</td></tr>
+      <tr><td>3</td><td>group_vars/[group]</td></tr>
+      <tr><td>4</td><td>host_vars/[host]</td></tr>
+      <tr><td>5</td><td>Playbook vars:</td></tr>
+      <tr><td>6 (highest)</td><td>-e "var=value" on command line</td></tr>
+    </table>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 6 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab6">
+  <div class="lab-header">
+    <div class="lab-number">6</div>
+    <div>
+      <div class="lab-title">Advanced Playbook Features</div>
+      <div class="lab-subtitle">Week 7 — when, loop, handlers, block/rescue</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <h2>Conditionals — when</h2>
+    <pre class="yaml"><span class="key">- name:</span> <span class="str">Install apache2 on Debian only</span>
+  <span class="key">apt:</span>
+    <span class="key">name:</span> apache2
+    <span class="key">state:</span> present
+  <span class="key">when:</span> ansible_os_family == <span class="str">"Debian"</span>
+
+<span class="key">- name:</span> <span class="str">Install httpd on RedHat only</span>
+  <span class="key">yum:</span>
+    <span class="key">name:</span> httpd
+    <span class="key">state:</span> present
+  <span class="key">when:</span> ansible_os_family == <span class="str">"RedHat"</span></pre>
+
+    <h2>Loops</h2>
+    <pre class="yaml"><span class="key">- name:</span> <span class="str">Install multiple packages</span>
+  <span class="key">apt:</span>
+    <span class="key">name:</span> <span class="str">"{{ item }}"</span>
+    <span class="key">state:</span> present
+  <span class="key">loop:</span>
+    - git
+    - curl
+    - vim
+
+<span class="key">- name:</span> <span class="str">Create multiple files</span>
+  <span class="key">copy:</span>
+    <span class="key">content:</span> <span class="str">"This is file {{ item }}"</span>
+    <span class="key">dest:</span> <span class="str">"/tmp/{{ item }}"</span>
+  <span class="key">loop:</span>
+    - alpha
+    - beta
+    - gamma</pre>
+
+    <h2>Handlers</h2>
+    <p>Handlers run only when notified. They run once at the end of the play, not immediately.</p>
+    <pre class="yaml"><span class="key">tasks:</span>
+  <span class="key">- name:</span> <span class="str">Modify nginx config</span>
+    <span class="key">copy:</span>
+      <span class="key">content:</span> <span class="str">"hello"</span>
+      <span class="key">dest:</span> /var/www/html/index.html
+    <span class="key">notify:</span> Restart NGINX     <span class="comment"># must match handler name EXACTLY</span>
+
+<span class="key">handlers:</span>
+  <span class="key">- name:</span> Restart NGINX       <span class="comment"># EXACTLY matches the notify string</span>
+    <span class="key">service:</span>
+      <span class="key">name:</span> nginx
+      <span class="key">state:</span> restarted</pre>
+
+    <div class="alert alert-yellow">⚠️ The handler <code>name:</code> must match the <code>notify:</code> string exactly — same capitalization, same spelling.</div>
+
+    <h2>block / rescue / always</h2>
+    <pre class="yaml"><span class="key">- block:</span>
+    <span class="key">- name:</span> <span class="str">Task that might fail</span>
+      <span class="key">command:</span> /bin/false
+
+  <span class="key">rescue:</span>
+    <span class="key">- name:</span> <span class="str">Runs if block fails</span>
+      <span class="key">debug:</span>
+        <span class="key">msg:</span> <span class="str">"Something went wrong, recovering..."</span>
+
+  <span class="key">always:</span>
+    <span class="key">- name:</span> <span class="str">Always runs no matter what</span>
+      <span class="key">debug:</span>
+        <span class="key">msg:</span> <span class="str">"This always executes"</span></pre>
+
+    <div class="exam-box">
+      <div class="exam-box-title">⚡ Exam Likely Topics</div>
+      <ul>
+        <li>Write a task that only runs on Debian systems</li>
+        <li>Write a loop that installs 3 packages</li>
+        <li>Write a handler — where does it go? What keyword triggers it?</li>
+        <li>What is the difference between block and rescue?</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 7 — EMPHASIS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab7">
+  <div class="lab-header">
+    <div class="lab-number red">7</div>
+    <div>
+      <div class="lab-title">Managing Windows Hosts with Ansible <span class="badge">EXAM FOCUS</span></div>
+      <div class="lab-subtitle">Week 9 — WinRM, win_ping, win_service, win_chocolatey, win_file, win_user, win_scheduled_task</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <div class="emphasis-banner">★ This lab is heavily tested. Know WinRM setup, inventory config, and all win_ modules. ★</div>
+
+    <h2>Why Windows is Different</h2>
+    <p>Linux uses <strong>SSH</strong>. Windows uses <strong>WinRM</strong> (Windows Remote Management). Ansible connects over HTTP/HTTPS to port 5985/5986 instead of port 22. You need the Python library <code>pywinrm</code> installed on the ControlNode.</p>
+
+    <h2>Step 1 — Prepare Windows VM</h2>
+    <pre class="bash"><span class="comment"># On Windows (PowerShell as Administrator)</span>
+Enable-PSRemoting -Force
+
+<span class="comment"># Download and run the Ansible config script</span>
+PowerShell.exe -ExecutionPolicy ByPass -File ConfigureRemotingForAnsible.ps1
+
+<span class="comment"># Check IP</span>
+ipconfig</pre>
+
+    <h2>Step 2 — Install pywinrm on ControlNode</h2>
+    <pre class="bash">pip install pywinrm</pre>
+
+    <h2>Step 3 — Inventory Setup for Windows</h2>
+    <pre class="yaml"><span class="comment"># inventory/hosts.ini</span>
+[windows_servers]
+win_node01</pre>
+
+    <pre class="yaml"><span class="comment"># inventory/host_vars/win_node01.yml</span>
+<span class="key">ansible_host:</span> 192.168.136.21
+<span class="key">ansible_user:</span> administrator
+<span class="key">ansible_password:</span> <span class="str">"YourPassword"</span>
+<span class="key">ansible_connection:</span> winrm
+<span class="key">ansible_port:</span> 5985
+<span class="key">ansible_winrm_transport:</span> ntlm
+<span class="key">ansible_winrm_scheme:</span> http
+<span class="key">ansible_winrm_server_cert_validation:</span> ignore</pre>
+
+    <div class="alert alert-red">🚨 Common Error: <code>invalid server_cert_validation mode: ignore</code><br>Fix: Use port 5985 (HTTP) instead of 5986 (HTTPS) and set <code>ansible_winrm_scheme: http</code></div>
+
+    <h2>Step 4 — Test Connectivity</h2>
+    <pre class="yaml"><span class="comment">--- # windows_basics.yml</span>
+<span class="key">- name:</span> <span class="str">Test Windows connectivity</span>
+  <span class="key">hosts:</span> windows_servers
+  <span class="key">tasks:</span>
+    <span class="key">- name:</span> <span class="str">Ping Windows node</span>
+      <span class="key">win_ping:</span></pre>
+
+    <pre class="bash">ansible-playbook -i inventory/hosts windows_basics.yml</pre>
+
+    <h2>Windows Automation Playbook</h2>
+    <pre class="yaml"><span class="comment">--- # windows_automation.yml</span>
+<span class="key">- name:</span> <span class="str">Automate Windows Tasks</span>
+  <span class="key">hosts:</span> windows_servers
+  <span class="key">tasks:</span>
+
+    <span class="key">- name:</span> <span class="str">Start Print Spooler service</span>
+      <span class="key">win_service:</span>
+        <span class="key">name:</span> Spooler
+        <span class="key">state:</span> started
+
+    <span class="key">- name:</span> <span class="str">Install Google Chrome via Chocolatey</span>
+      <span class="key">win_chocolatey:</span>
+        <span class="key">name:</span> googlechrome
+        <span class="key">state:</span> present
+
+    <span class="key">- name:</span> <span class="str">Create C:\temp_dir folder</span>
+      <span class="key">win_file:</span>
+        <span class="key">path:</span> C:\temp_dir
+        <span class="key">state:</span> directory</pre>
+
+    <h2>Advanced Playbook (Challenge)</h2>
+    <pre class="yaml"><span class="comment">--- # advanced_playbook.yml</span>
+<span class="key">- name:</span> <span class="str">Advanced Windows Tasks</span>
+  <span class="key">hosts:</span> windows_servers
+  <span class="key">tasks:</span>
+
+    <span class="key">- name:</span> <span class="str">Create local user</span>
+      <span class="key">win_user:</span>
+        <span class="key">name:</span> ansible_admin
+        <span class="key">password:</span> <span class="str">"Password123!"</span>
+        <span class="key">state:</span> present
+        <span class="key">groups:</span> Administrators
+
+    <span class="key">- name:</span> <span class="str">Deploy PowerShell monitoring script</span>
+      <span class="key">win_copy:</span>
+        <span class="key">src:</span> monitor_disk.ps1
+        <span class="key">dest:</span> C:\scripts\monitor_disk.ps1
+
+    <span class="key">- name:</span> <span class="str">Schedule disk monitor task</span>
+      <span class="key">win_scheduled_task:</span>
+        <span class="key">name:</span> DiskMonitor
+        <span class="key">actions:</span>
+          <span class="key">- path:</span> powershell.exe
+            <span class="key">arguments:</span> <span class="str">"-File C:\scripts\monitor_disk.ps1"</span>
+        <span class="key">triggers:</span>
+          <span class="key">- type:</span> daily
+        <span class="key">state:</span> present</pre>
+
+    <h2>Windows Module Reference</h2>
+    <table>
+      <tr><th>Module</th><th>What It Does</th></tr>
+      <tr><td>win_ping</td><td>Test WinRM connectivity</td></tr>
+      <tr><td>win_service</td><td>Start/stop/enable Windows services</td></tr>
+      <tr><td>win_chocolatey</td><td>Install software using Chocolatey package manager</td></tr>
+      <tr><td>win_file</td><td>Create/delete files and folders on Windows</td></tr>
+      <tr><td>win_copy</td><td>Copy files from control node to Windows</td></tr>
+      <tr><td>win_user</td><td>Create/modify local Windows user accounts</td></tr>
+      <tr><td>win_scheduled_task</td><td>Create/manage Windows Task Scheduler tasks</td></tr>
+      <tr><td>win_regedit</td><td>Read/write Windows registry keys</td></tr>
+      <tr><td>win_security_policy</td><td>Set Windows security policy settings</td></tr>
+      <tr><td>win_firewall</td><td>Enable/disable Windows Firewall profiles</td></tr>
+      <tr><td>win_shell</td><td>Run PowerShell commands on Windows</td></tr>
+    </table>
+
+    <div class="exam-box">
+      <div class="exam-box-title">⚡ Exam Likely Topics</div>
+      <ul>
+        <li>What protocol does Ansible use to connect to Windows? (WinRM)</li>
+        <li>What Python library must be installed for WinRM? (pywinrm)</li>
+        <li>What port does WinRM HTTP use? (5985)</li>
+        <li>Write a host_vars file for a Windows node</li>
+        <li>Write a task using win_service to start a service</li>
+        <li>What is win_chocolatey used for?</li>
+        <li>What does Enable-PSRemoting do?</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 8 — EMPHASIS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab8">
+  <div class="lab-header">
+    <div class="lab-number green">8</div>
+    <div>
+      <div class="lab-title">Ansible Roles + MySQL Deployment <span class="badge">EXAM FOCUS</span></div>
+      <div class="lab-subtitle">Week 10 — ansible-galaxy, role structure, community.mysql</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <div class="emphasis-banner">★ Know how to create a role with ansible-galaxy, the folder structure, and how community.mysql works. ★</div>
+
+    <h2>What is an Ansible Role?</h2>
+    <p>A role is a way to organize playbook content into a reusable structure. Instead of one giant playbook, you split tasks, handlers, variables, and files into separate folders. Roles are portable — you can reuse them across projects.</p>
+
+    <h2>Create a Role with ansible-galaxy</h2>
+    <pre class="bash">cd playbooks
+ansible-galaxy init roles/mysql_role</pre>
+
+    <h2>Role Directory Structure</h2>
+    <pre>roles/mysql_role/
+├── tasks/
+│   └── main.yml        <span class="comment"># ← YOUR TASKS GO HERE</span>
+├── handlers/
+│   └── main.yml        <span class="comment"># handlers (e.g. restart mysql)</span>
+├── defaults/
+│   └── main.yml        <span class="comment"># default variables (lowest precedence)</span>
+├── vars/
+│   └── main.yml        <span class="comment"># role variables (override defaults)</span>
+├── files/
+│   └── sql_init.sql    <span class="comment"># ← PUT YOUR SQL FILE HERE</span>
+├── templates/
+│   └── *.j2            <span class="comment"># jinja2 templates</span>
+└── meta/
+    └── main.yml        <span class="comment"># role metadata, dependencies</span></pre>
+
+    <h2>Role Tasks — main.yml</h2>
+    <pre class="yaml"><span class="comment">--- # roles/mysql_role/tasks/main.yml</span>
+
+<span class="key">- name:</span> <span class="str">Install MySQL packages</span>
+  <span class="key">package:</span>
+    <span class="key">name:</span>
+      - mysql-server
+      - python3
+      - python3-pymysql
+    <span class="key">state:</span> present
+
+<span class="key">- name:</span> <span class="str">Start and enable MySQL</span>
+  <span class="key">service:</span>
+    <span class="key">name:</span> mysql
+    <span class="key">state:</span> started
+    <span class="key">enabled:</span> yes
+
+<span class="key">- name:</span> <span class="str">Copy SQL init script</span>
+  <span class="key">copy:</span>
+    <span class="key">src:</span> sql_init.sql
+    <span class="key">dest:</span> /tmp/sql_init.sql
+
+<span class="key">- name:</span> <span class="str">Import SQL script into MySQL</span>
+  <span class="key">community.mysql.mysql_db:</span>
+    <span class="key">name:</span> avengers_db
+    <span class="key">login_user:</span> root
+    <span class="key">login_unix_socket:</span> /var/run/mysqld/mysqld.sock
+    <span class="key">state:</span> import
+    <span class="key">target:</span> /tmp/sql_init.sql</pre>
+
+    <h2>Main Playbook Using the Role</h2>
+    <pre class="yaml"><span class="comment">--- # playbooks/main.yml</span>
+<span class="key">- name:</span> <span class="str">Deploy Avengers Database</span>
+  <span class="key">hosts:</span> dbservers
+  <span class="key">become:</span> yes
+
+  <span class="key">pre_tasks:</span>
+    <span class="key">- name:</span> <span class="str">Update apt cache</span>
+      <span class="key">apt:</span>
+        <span class="key">update_cache:</span> yes
+        <span class="key">upgrade:</span> yes
+
+  <span class="key">roles:</span>
+    - mysql_role
+
+  <span class="key">post_tasks:</span>
+    <span class="key">- name:</span> <span class="str">Query most powerful Avenger</span>
+      <span class="key">community.mysql.mysql_query:</span>
+        <span class="key">query:</span> <span class="str">"SELECT * FROM characters ORDER BY power_level DESC LIMIT 1;"</span>
+        <span class="key">login_db:</span> avengers_db
+        <span class="key">login_user:</span> root
+        <span class="key">login_unix_socket:</span> /var/run/mysqld/mysqld.sock
+      <span class="key">register:</span> top_avenger
+
+    <span class="key">- name:</span> <span class="str">Show result</span>
+      <span class="key">debug:</span>
+        <span class="key">var:</span> top_avenger</pre>
+
+    <h2>Install the MySQL Collection</h2>
+    <pre class="bash">ansible-galaxy collection install community.mysql</pre>
+
+    <div class="alert alert-yellow">⚠️ The module is <code>community.mysql.mysql_db</code> — not <code>community.mysql_db</code> or <code>mysql_db</code>. Use the full name with dots.</div>
+
+    <h2>pre_tasks vs roles vs post_tasks — Execution Order</h2>
+    <table>
+      <tr><th>Section</th><th>When It Runs</th><th>Common Use</th></tr>
+      <tr><td>pre_tasks</td><td>BEFORE roles</td><td>apt update, system prep</td></tr>
+      <tr><td>roles</td><td>After pre_tasks</td><td>Main role execution</td></tr>
+      <tr><td>tasks</td><td>After roles</td><td>Additional one-off tasks</td></tr>
+      <tr><td>post_tasks</td><td>AFTER roles + tasks</td><td>Verification, queries, cleanup</td></tr>
+    </table>
+
+    <div class="exam-box">
+      <div class="exam-box-title">⚡ Exam Likely Topics</div>
+      <ul>
+        <li>Command to create a role: <code>ansible-galaxy init roles/rolename</code></li>
+        <li>Where do task files go in a role? (roles/rolename/tasks/main.yml)</li>
+        <li>Where do static files go in a role? (roles/rolename/files/)</li>
+        <li>What is the order: pre_tasks → roles → post_tasks</li>
+        <li>What module imports a SQL file? (community.mysql.mysql_db with state: import)</li>
+        <li>What does register do? Captures task output as a variable</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 9 — EMPHASIS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab9">
+  <div class="lab-header">
+    <div class="lab-number orange">9</div>
+    <div>
+      <div class="lab-title">Jinja2 Templating <span class="badge">EXAM FOCUS</span></div>
+      <div class="lab-subtitle">Week 11 — template module, .j2 files, loops, filters, conditionals</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <div class="emphasis-banner">★ Jinja2 is heavily tested. Know the syntax: {{ }}, {% %}, loops, filters, conditionals. ★</div>
+
+    <h2>What is Jinja2?</h2>
+    <p>Jinja2 is a templating engine. It lets you create text files (configs, reports, HTML) with dynamic content pulled from Ansible variables and facts. Templates use the <code>.j2</code> extension.</p>
+
+    <h2>Jinja2 Syntax</h2>
+    <table>
+      <tr><th>Syntax</th><th>What It Does</th><th>Example</th></tr>
+      <tr><td><code>{{ variable }}</code></td><td>Output a variable's value</td><td><code>{{ ansible_hostname }}</code></td></tr>
+      <tr><td><code>{% for ... %}</code></td><td>Loop over a list</td><td><code>{% for item in list %}</code></td></tr>
+      <tr><td><code>{% if ... %}</code></td><td>Conditional</td><td><code>{% if x == "yes" %}</code></td></tr>
+      <tr><td><code>{% endif %}</code></td><td>End if block</td><td></td></tr>
+      <tr><td><code>{% endfor %}</code></td><td>End for loop</td><td></td></tr>
+      <tr><td><code>{{ val | upper }}</code></td><td>Apply a filter</td><td>converts to uppercase</td></tr>
+      <tr><td><code>{{ val | default("N/A") }}</code></td><td>Default value if undefined</td><td></td></tr>
+      <tr><td><code>{{ val | round(2) }}</code></td><td>Round to 2 decimals</td><td></td></tr>
+    </table>
+
+    <h2>Example Template — System Report</h2>
+    <pre><span class="comment"># report_template.md.j2</span>
+
+# System Report
+<span class="key">Hostname:</span> <span class="str">{{ ansible_hostname }}</span>
+<span class="key">OS:</span>       <span class="str">{{ ansible_distribution }} {{ ansible_distribution_version }}</span>
+<span class="key">IP:</span>       <span class="str">{{ ansible_default_ipv4.address }}</span>
+<span class="key">Date:</span>     <span class="str">{{ ansible_date_time.iso8601 }}</span>
+
+## Filesystems
+| Mount | Total | Used | Available |
+|-------|-------|------|-----------|
+<span class="key">{% for mount in ansible_mounts %}</span>
+| <span class="str">{{ mount.mount }}</span> | <span class="str">{{ (mount.size_total / 1073741824) | round(2) }}</span> GB | <span class="str">{{ ((mount.size_total - mount.size_available) / 1073741824) | round(2) }}</span> GB | <span class="str">{{ (mount.size_available / 1073741824) | round(2) }}</span> GB |
+<span class="key">{% endfor %}</span>
+
+## Network Interfaces
+| Interface | MAC | IP |
+|-----------|-----|----|
+<span class="key">{% for iface in ansible_interfaces %}</span>
+<span class="key">{% if 'ansible_' + iface in ansible_facts and ansible_facts['ansible_' + iface].get('ipv4') %}</span>
+| <span class="str">{{ iface }}</span> | <span class="str">{{ ansible_facts['ansible_' + iface].macaddress }}</span> | <span class="str">{{ ansible_facts['ansible_' + iface].ipv4.address }}</span> |
+<span class="key">{% endif %}</span>
+<span class="key">{% endfor %}</span></pre>
+
+    <h2>Playbook Using template Module</h2>
+    <pre class="yaml"><span class="comment">--- # playbooks/main.yml</span>
+<span class="key">- name:</span> <span class="str">Generate system report</span>
+  <span class="key">hosts:</span> all
+  <span class="key">gather_facts:</span> yes        <span class="comment"># REQUIRED — populates ansible_* variables</span>
+  <span class="key">become:</span> yes
+
+  <span class="key">tasks:</span>
+    <span class="key">- name:</span> <span class="str">Create report from template</span>
+      <span class="key">template:</span>
+        <span class="key">src:</span> templates/report_template.md.j2
+        <span class="key">dest:</span> /tmp/system_report.md</pre>
+
+    <pre class="bash">ansible-playbook -i inventory/hosts playbooks/main.yml
+
+<span class="comment"># Verify on managed node:</span>
+cat /tmp/system_report.md</pre>
+
+    <h2>Avengers Challenge — Query + Jinja2 Report</h2>
+    <pre class="yaml"><span class="comment">--- # playbooks/avengers.yml</span>
+<span class="key">- name:</span> <span class="str">Generate Avengers Report</span>
+  <span class="key">hosts:</span> dbservers
+  <span class="key">become:</span> yes
+
+  <span class="key">tasks:</span>
+    <span class="key">- name:</span> <span class="str">Query avengers database</span>
+      <span class="key">community.mysql.mysql_query:</span>
+        <span class="key">query:</span> <span class="str">"SELECT * FROM characters;"</span>
+        <span class="key">login_db:</span> avengers_db
+        <span class="key">login_user:</span> root
+        <span class="key">login_unix_socket:</span> /var/run/mysqld/mysqld.sock
+      <span class="key">register:</span> avenger_data
+
+    <span class="key">- name:</span> <span class="str">Generate report</span>
+      <span class="key">template:</span>
+        <span class="key">src:</span> templates/avenger_report.md.j2
+        <span class="key">dest:</span> /tmp/avenger_report.md</pre>
+
+    <pre><span class="comment"># templates/avenger_report.md.j2</span>
+
+# Avengers Report
+| Name | Alias | Power Level |
+|------|-------|-------------|
+<span class="key">{% for row in avenger_data.query_result[0] %}</span>
+| <span class="str">{{ row.name }}</span> | <span class="str">{{ row.alias | upper }}</span> | <span class="str">{{ row.power_level }}</span> |
+<span class="key">{% endfor %}</span></pre>
+
+    <h2>Important Ansible Facts for Templates</h2>
+    <table>
+      <tr><th>Fact Variable</th><th>What It Contains</th></tr>
+      <tr><td>ansible_hostname</td><td>Machine hostname</td></tr>
+      <tr><td>ansible_distribution</td><td>OS name (Ubuntu, CentOS)</td></tr>
+      <tr><td>ansible_distribution_version</td><td>OS version (22.04)</td></tr>
+      <tr><td>ansible_default_ipv4.address</td><td>Primary IP address</td></tr>
+      <tr><td>ansible_mounts</td><td>List of filesystems with size info</td></tr>
+      <tr><td>ansible_interfaces</td><td>List of network interface names</td></tr>
+      <tr><td>ansible_date_time.iso8601</td><td>Current date/time</td></tr>
+      <tr><td>ansible_memtotal_mb</td><td>Total RAM in MB</td></tr>
+    </table>
+
+    <div class="exam-box">
+      <div class="exam-box-title">⚡ Exam Likely Topics</div>
+      <ul>
+        <li>What file extension do Jinja2 templates use? (.j2)</li>
+        <li>What Ansible module deploys a template? (template)</li>
+        <li>Write a Jinja2 for loop over a list</li>
+        <li>Write a Jinja2 conditional (if/endif)</li>
+        <li>What does the <code>| upper</code> filter do?</li>
+        <li>Why is gather_facts: yes required for templates?</li>
+        <li>What is the difference between {{ }} and {% %}?</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- LAB 10 — EMPHASIS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="lab10">
+  <div class="lab-header">
+    <div class="lab-number purple">10</div>
+    <div>
+      <div class="lab-title">ansible.cfg + Ansible Vault <span class="badge">EXAM FOCUS</span></div>
+      <div class="lab-subtitle">Week 12 — ansible.cfg, vault encrypt/decrypt, secret variables, .gitignore</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <div class="emphasis-banner">★ Vault is critical for the final and project. Know how to encrypt, reference, and use vault variables. ★</div>
+
+    <h2>ansible.cfg — Custom Configuration</h2>
+    <p>Ansible looks for <code>ansible.cfg</code> in this order: current directory → ~/.ansible.cfg → /etc/ansible/ansible.cfg. Put it in your lab folder and it gets auto-loaded.</p>
+
+    <pre><span class="comment"># ansible.cfg</span>
+[defaults]
+inventory           = ./inventory/hosts
+remote_user         = mousmand
+private_key_file    = ~/.ssh/id_rsa
+vault_password_file = ./vault-pass.txt</pre>
+
+    <h2>ansible.cfg Common Settings</h2>
+    <table>
+      <tr><th>Setting</th><th>What It Does</th></tr>
+      <tr><td>inventory</td><td>Default inventory file path</td></tr>
+      <tr><td>remote_user</td><td>Default SSH user for all connections</td></tr>
+      <tr><td>private_key_file</td><td>Default SSH private key</td></tr>
+      <tr><td>vault_password_file</td><td>File containing vault decryption password</td></tr>
+      <tr><td>host_key_checking</td><td>Set False to skip SSH host key verification</td></tr>
+      <tr><td>become</td><td>Default to become=yes for all plays</td></tr>
+    </table>
+
+    <h2>Ansible Vault — Encrypting Secrets</h2>
+    <p>Vault encrypts sensitive files so you can safely store them in git without exposing passwords or API keys.</p>
+
+    <h3>Create an encrypted file from scratch</h3>
+    <pre class="bash">ansible-vault create playbooks/secrets/vault_vars.yml</pre>
+
+    <h3>Encrypt an existing file</h3>
+    <pre class="bash">ansible-vault encrypt playbooks/secrets/vault_vars.yml</pre>
+
+    <h3>View encrypted file (prompts for password)</h3>
+    <pre class="bash">ansible-vault view playbooks/secrets/vault_vars.yml</pre>
+
+    <h3>Edit encrypted file</h3>
+    <pre class="bash">ansible-vault edit playbooks/secrets/vault_vars.yml</pre>
+
+    <h3>Decrypt a file permanently</h3>
+    <pre class="bash">ansible-vault decrypt playbooks/secrets/vault_vars.yml</pre>
+
+    <h2>What Encrypted File Looks Like</h2>
+    <pre>$ANSIBLE_VAULT;1.1;AES256
+34306435336338653632336530616433333736353338366665393463386539383836373562623664
+6333313263336230353665636433393463373536643730310a353032323966313963613261633563
+...</pre>
+
+    <h2>Variables Inside vault_vars.yml (before encrypting)</h2>
+    <pre class="yaml"><span class="key">api_key:</span> <span class="str">"sk-FakeAPIKey1234567890AbCdEfGhIjKlMnOpQr"</span>
+<span class="key">access_pass:</span> <span class="str">"Acc3ssP@ss-2025-!Xy72RtLq8^MbZ92TpKjWfA1v"</span></pre>
+
+    <h2>Playbook Using Vault Variables</h2>
+    <pre class="yaml"><span class="comment">--- # secrets_test.yml</span>
+<span class="key">- name:</span> <span class="str">Use encrypted variables</span>
+  <span class="key">hosts:</span> all
+  <span class="key">become:</span> yes
+
+  <span class="key">vars_files:</span>
+    - playbooks/secrets/vault_vars.yml    <span class="comment"># load the encrypted file</span>
+
+  <span class="key">tasks:</span>
+    <span class="key">- name:</span> <span class="str">Display the API key</span>
+      <span class="key">debug:</span>
+        <span class="key">msg:</span> <span class="str">"API Key is: {{ api_key }}"</span>
+
+    <span class="key">- name:</span> <span class="str">Deploy config file from template</span>
+      <span class="key">template:</span>
+        <span class="key">src:</span> templates/secret_keys.config.j2
+        <span class="key">dest:</span> /tmp/secret_keys.config</pre>
+
+    <h2>Jinja2 Template Using Vault Variables</h2>
+    <pre><span class="comment"># templates/secret_keys.config.j2</span>
+API_KEY=<span class="str">{{ api_key }}</span>
+ACCESS_PASS=<span class="str">{{ access_pass }}</span></pre>
+
+    <h2>vault-pass.txt + .gitignore</h2>
+    <pre class="bash"><span class="comment"># Create vault password file</span>
+echo "MySecretPassword" > vault-pass.txt
+
+<span class="comment"># Add to .gitignore so it's NEVER committed</span>
+echo "vault-pass.txt" >> .gitignore
+
+<span class="comment"># Verify it's ignored</span>
+git status  <span class="comment"># vault-pass.txt should NOT appear</span></pre>
+
+    <h2>Running Playbook with Vault</h2>
+    <pre class="bash"><span class="comment"># Method 1: vault-pass.txt referenced in ansible.cfg (automatic)</span>
+ansible-playbook -i inventory/hosts secrets_test.yml
+
+<span class="comment"># Method 2: pass password file manually</span>
+ansible-playbook -i inventory/hosts secrets_test.yml --vault-password-file vault-pass.txt
+
+<span class="comment"># Method 3: prompt for password</span>
+ansible-playbook -i inventory/hosts secrets_test.yml --ask-vault-pass</pre>
+
+    <div class="alert alert-red">🚨 NEVER commit vault-pass.txt to GitHub. Always put it in .gitignore. If you accidentally commit it, rotate your passwords immediately.</div>
+
+    <div class="exam-box">
+      <div class="exam-box-title">⚡ Exam Likely Topics</div>
+      <ul>
+        <li>What does ansible.cfg do and where does Ansible look for it?</li>
+        <li>Command to encrypt a file: <code>ansible-vault encrypt file.yml</code></li>
+        <li>Command to view encrypted file: <code>ansible-vault view file.yml</code></li>
+        <li>How do you reference vault variables in a playbook? (vars_files:)</li>
+        <li>How do you tell ansible.cfg where the vault password is? (vault_password_file)</li>
+        <li>Why must vault-pass.txt be in .gitignore?</li>
+        <li>What encryption does Vault use? (AES-256)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- CHEAT SHEET -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="lab-section" id="cheatsheet">
+  <div class="lab-header">
+    <div class="lab-number teal">★</div>
+    <div>
+      <div class="lab-title">Final Exam Cheat Sheet</div>
+      <div class="lab-subtitle">Quick reference — everything you need to remember</div>
+    </div>
+  </div>
+  <div class="lab-body">
+
+    <h2>Essential Commands</h2>
+    <pre class="bash"><span class="comment"># Test connectivity</span>
+ansible -i hosts all -m ping
+
+<span class="comment"># Run a playbook</span>
+ansible-playbook -i hosts playbook.yml
+
+<span class="comment"># Run with sudo password prompt</span>
+ansible-playbook -i hosts playbook.yml --ask-become-pass
+
+<span class="comment"># Run playbook with vault password prompt</span>
+ansible-playbook -i hosts playbook.yml --ask-vault-pass
+
+<span class="comment"># Create a role</span>
+ansible-galaxy init roles/rolename
+
+<span class="comment"># Install a collection</span>
+ansible-galaxy collection install community.mysql
+
+<span class="comment"># Encrypt a file</span>
+ansible-vault encrypt file.yml
+
+<span class="comment"># View encrypted file</span>
+ansible-vault view file.yml
+
+<span class="comment"># Gather all facts about a node</span>
+ansible -i hosts all -m setup</pre>
+
+    <h2>Playbook Skeleton</h2>
+    <pre class="yaml"><span class="comment">---</span>
+<span class="key">- name:</span> <span class="str">Play name</span>
+  <span class="key">hosts:</span> target_group
+  <span class="key">become:</span> yes
+  <span class="key">gather_facts:</span> yes
+  <span class="key">vars:</span>
+    <span class="key">myvar:</span> value
+
+  <span class="key">pre_tasks:</span>
+    <span class="key">- name:</span> <span class="str">Runs before roles</span>
+      <span class="key">debug:</span>
+        <span class="key">msg:</span> <span class="str">"pre_task"</span>
+
+  <span class="key">roles:</span>
+    - my_role
+
+  <span class="key">tasks:</span>
+    <span class="key">- name:</span> <span class="str">A task</span>
+      <span class="key">apt:</span>
+        <span class="key">name:</span> vim
+        <span class="key">state:</span> present
+      <span class="key">when:</span> ansible_os_family == <span class="str">"Debian"</span>
+      <span class="key">notify:</span> My Handler
+
+  <span class="key">post_tasks:</span>
+    <span class="key">- name:</span> <span class="str">Runs after roles</span>
+      <span class="key">debug:</span>
+        <span class="key">msg:</span> <span class="str">"post_task"</span>
+
+  <span class="key">handlers:</span>
+    <span class="key">- name:</span> My Handler
+      <span class="key">service:</span>
+        <span class="key">name:</span> nginx
+        <span class="key">state:</span> restarted</pre>
+
+    <h2>Windows Inventory Quick Reference</h2>
+    <pre class="yaml"><span class="key">ansible_host:</span> 192.168.x.x
+<span class="key">ansible_user:</span> administrator
+<span class="key">ansible_password:</span> <span class="str">"{{ vault_win_password }}"</span>
+<span class="key">ansible_connection:</span> winrm
+<span class="key">ansible_port:</span> 5985
+<span class="key">ansible_winrm_transport:</span> ntlm
+<span class="key">ansible_winrm_scheme:</span> http
+<span class="key">ansible_winrm_server_cert_validation:</span> ignore</pre>
+
+    <h2>Jinja2 Quick Reference</h2>
+    <pre><span class="str">{{ variable }}</span>              Output variable
+<span class="str">{{ var | upper }}</span>           Filter: uppercase
+<span class="str">{{ var | lower }}</span>           Filter: lowercase
+<span class="str">{{ var | default("N/A") }}</span>  Filter: default value
+<span class="str">{{ num | round(2) }}</span>        Filter: round number
+
+<span class="key">{% for item in list %}</span>      Loop start
+<span class="key">{% endfor %}</span>                Loop end
+
+<span class="key">{% if condition %}</span>          Conditional start
+<span class="key">{% elif condition %}</span>        Else if
+<span class="key">{% else %}</span>                  Else
+<span class="key">{% endif %}</span>                 Conditional end</pre>
+
+    <h2>Vault Quick Reference</h2>
+    <pre class="bash">ansible-vault create file.yml      <span class="comment"># create new encrypted file</span>
+ansible-vault encrypt file.yml     <span class="comment"># encrypt existing file</span>
+ansible-vault decrypt file.yml     <span class="comment"># permanently decrypt</span>
+ansible-vault view file.yml        <span class="comment"># view without decrypting</span>
+ansible-vault edit file.yml        <span class="comment"># edit encrypted file</span>
+ansible-vault rekey file.yml       <span class="comment"># change vault password</span></pre>
+
+    <h2>Common Errors and Fixes</h2>
+    <table>
+      <tr><th>Error</th><th>Fix</th></tr>
+      <tr><td>UNREACHABLE — SSH connection failed</td><td>Check IP, check SSH is running, check key is copied</td></tr>
+      <tr><td>MODULE FAILURE — python not found on Windows</td><td>Ensure ansible_connection: winrm is set</td></tr>
+      <tr><td>invalid server_cert_validation mode: ignore</td><td>Use port 5985 + ansible_winrm_scheme: http</td></tr>
+      <tr><td>Handler not running</td><td>notify: string must match handler name: exactly</td></tr>
+      <tr><td>Vault decryption failed</td><td>Wrong password or vault-pass.txt has extra newline</td></tr>
+      <tr><td>community.mysql not found</td><td>Run: ansible-galaxy collection install community.mysql</td></tr>
+      <tr><td>template: src not found</td><td>Path is relative to the role's templates/ folder</td></tr>
+    </table>
+
+    <h2>The Exam VM Setup (do this first)</h2>
+    <pre class="bash"><span class="comment"># 1. Create FinalNode01 Ubuntu VM with IP 192.168.x.15</span>
+<span class="comment"># 2. On FinalNode01 — install SSH</span>
+sudo apt update && sudo apt install -y openssh-server
+sudo systemctl enable ssh && sudo systemctl start ssh
+
+<span class="comment"># 3. On ControlNode — copy SSH key</span>
+ssh-copy-id mousmand@192.168.x.15
+
+<span class="comment"># 4. Test SSH manually</span>
+ssh mousmand@192.168.x.15
+
+<span class="comment"># 5. Add to inventory</span>
+<span class="comment"># FinalNode01 ansible_host=192.168.x.15 ansible_user=mousmand</span>
+
+<span class="comment"># 6. Test with Ansible</span>
+ansible -i hosts all -m ping     <span class="comment"># should return pong</span></pre>
+
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  SRT205 — Deployment Automation &nbsp;|&nbsp; Seneca Polytechnic &nbsp;|&nbsp; Final Exam: Wednesday April 8, 11:40 – 13:25 &nbsp;|&nbsp; Room A4515
+</footer>
+
+</body>
+</html>
